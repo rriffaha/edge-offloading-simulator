@@ -1,0 +1,26 @@
+{
+ "full": {
+  "n": 19200,
+  "n_L": 18158,
+  "n_E": 1042,
+  "constant": null,
+  "depth": 5,
+  "leaves": 19
+ },
+ "noeps": {
+  "n": 19200,
+  "n_L": 16988,
+  "n_E": 2212,
+  "constant": null,
+  "depth": 5,
+  "leaves": 25
+ },
+ "noguard": {
+  "n": 19200,
+  "n_L": 18134,
+  "n_E": 1066,
+  "constant": null,
+  "depth": 5,
+  "leaves": 21
+ }
+}

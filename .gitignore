@@ -3,3 +3,8 @@ __pycache__/
 notes/
 calibration_tool/for_cameron/
 .vscode/
+frames/
+live_test/results/
+live_test/demo/
+live_test/frame_examples/
+live_test/_archive/

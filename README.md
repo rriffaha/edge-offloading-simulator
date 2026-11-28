@@ -15,6 +15,34 @@ The games, the GPUs and the edge server are **simulated**. The device speeds and
 profile are **measured** on two real laptops with `calibration_tool/calibrate.py`; everything else
 is an assumption, listed below.
 
+## Final report simulator (`final_model/`)
+
+`final_model/` is the simulator used for the final report. It follows the course template: a shared edge GPU
+with Poisson background jobs, a limited edge reservation queue, one retry per transfer, random service times,
+an incumbent-reservation guard, five methods (always-local, always-edge, the local-first rule, a
+confidence-screened decision tree and minimum-predicted-time) and ten evaluation seeds (101-110) with
+95% Student-t intervals. The earlier `calibrated_model/` (midterm) is unchanged.
+
+```
+cd final_model
+python test_guard.py     # unit test of the reservation guard (about 1 second)
+python demo.py           # primary scenario, all ten seeds (about 10 seconds)
+python tm_run.py         # trains the trees and runs every experiment -> results_tm/*.csv (about 6 minutes)
+python tm_sens.py        # tree sensitivity (about 4 minutes)
+python tm_measured.py    # measured-path scenario
+python tm_figs.py        # figures -> figures_tm/ (PNG and PDF)
+```
+
+`final_model/README.md` lists every file. Parameters are in `final_model/tm_params.py`. Every random input is
+presampled per (seed, purpose, job), so all methods see identical traffic.
+
+Main findings (aging client GPU, moderate network, background 0.05 jobs/ms, 60 fps): the local-first rule
+misses 14.5% of deadlines, against 41.8% for always-local and 17.4% for always-edge, and uses 45% less edge
+GPU time than always-edge. The decision tree matches the rule but does not beat it, and the reservation guard
+almost never triggers on natural traces (it works in the constructed case in `test_guard.py`).
+The edge GPU speed and workload sizes are assumptions, and the only measured inputs are the two laptops' GPU
+speeds and one home-broadband network path. No real game was tested.
+
 ## Quick start
 
 Python 3.10 or newer.

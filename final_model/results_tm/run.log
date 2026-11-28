@@ -1,0 +1,29 @@
+collecting training states (guard on): 48 scenarios
+   19200 states in 61 s
+full {'n': 19200, 'n_L': 18158, 'n_E': 1042, 'constant': None, 'depth': 5, 'leaves': 19} label time 13 s
+noeps {'n': 19200, 'n_L': 16988, 'n_E': 2212, 'constant': None, 'depth': 5, 'leaves': 25} label time 13 s
+noguard {'n': 19200, 'n_L': 18134, 'n_E': 1066, 'constant': None, 'depth': 5, 'leaves': 21} label time 13 s
+alpha done 188
+profiles done 212
+bg done 221
+guard detail done 254
+network sweeps done 279
+hiding done 292
+ablation done 296
+generalization done 333
+overhead done 337
+ALL DONE 337 s
+sens base 1072 E labels 14 s
+sens delta=0.01 816 E labels 13 s
+sens delta=0.05 957 E labels 14 s
+sens delta=0.3 1271 E labels 14 s
+sens delta=0.5 1436 E labels 14 s
+sens no screening 2184 E labels 14 s
+sens beta=0.0 1148 E labels 14 s
+sens beta=0.5 709 E labels 14 s
+sens beta=1.0 378 E labels 14 s
+sens beta=2.0 16 E labels 13 s
+sens H=16 85 E labels 5 s
+sens H=64 527 E labels 6 s
+sens no screening, beta=0 2703 E labels 14 s
+SENS DONE
