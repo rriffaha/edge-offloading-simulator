@@ -1,5 +1,7 @@
 """tm_params.py - parameters of the template (final-report) simulator. Units: ms, work units (wu), kB.
-Values follow Tables 'Initial Simulator Inputs' and 'Initial Network Profiles' of the project template."""
+Values follow Tables 'Initial Simulator Inputs' and 'Initial Network Profiles' of the project template, except the aging client
+GPU rate: 0.342 is the speed ratio measured on our two laptops (GTX 1660 Ti relative to RTX 5070 Ti Laptop; see calibration_tool/).
+The edge GPU rate, the good/moderate/poor network profiles and the workload sizes are assumed values."""
 import math
 
 FPS = 60
@@ -9,7 +11,7 @@ N0, N = 300, 3600             # warm-up / evaluated jobs
 MED_Z, SIGMA_W = 8.0, 0.45    # baseline demand: median (wu), log std
 SIGMA_F = 0.10                # GPU service log std
 MED_X, MED_Y, SIGMA_D = 60.0, 30.0, 0.35   # input/output payload medians (kB), log std
-F_L = {"current": 1.0, "aging": 0.55}      # local GPU rate (wu/ms)
+F_L = {"current": 1.0, "aging": 0.342}     # local GPU rate (wu/ms); aging = measured Predator/Zephyrus ratio
 F_E = 3.0                     # edge GPU rate (wu/ms)
 K_L, K_E = 2, 4               # local waiting limit / edge reservation limit
 M_MARGIN = 1.0                # rule margin (ms)

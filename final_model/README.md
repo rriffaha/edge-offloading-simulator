@@ -3,6 +3,7 @@
 Event-driven simulator that follows the project template (shared edge GPU with Poisson background jobs, K_E reservations,
 retries, service-time variation, incumbent reservation guard, five methods, confidence-screened decision tree).
 The midterm simulator in `calibrated_model/` is unchanged.
+Parameters follow the template tables, except the aging client GPU rate (0.342), which is the speed ratio measured on our two laptops.
 
 ## Files
 | file | purpose |

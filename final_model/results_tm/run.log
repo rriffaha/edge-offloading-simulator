@@ -27,3 +27,42 @@ sens H=16 85 E labels 5 s
 sens H=64 527 E labels 6 s
 sens no screening, beta=0 2703 E labels 14 s
 SENS DONE
+alpha done 9
+profiles done 40
+bg done 51
+sens base 2002 E labels 16 s
+guard detail done 96
+sens delta=0.01 1599 E labels 16 s
+sens delta=0.05 1872 E labels 16 s
+network sweeps done 127
+sens delta=0.3 2329 E labels 17 s
+hiding done 144
+ablation done 148
+sens delta=0.5 2570 E labels 17 s
+sens no screening 3749 E labels 17 s
+generalization done 190
+sens beta=0.0 2109 E labels 16 s
+overhead done 194
+ALL DONE 194 s
+sens beta=0.5 1638 E labels 16 s
+sens beta=1.0 1217 E labels 16 s
+sens beta=2.0 556 E labels 16 s
+sens H=16 155 E labels 6 s
+sens H=64 1108 E labels 8 s
+collecting training states (guard on): 48 scenarios
+sens no screening, beta=0 4255 E labels 16 s
+SENS DONE
+   19200 states in 67 s
+full {'n': 19200, 'n_L': 17190, 'n_E': 2010, 'constant': None, 'depth': 5, 'leaves': 25} label time 16 s
+noeps {'n': 19200, 'n_L': 15426, 'n_E': 3774, 'constant': None, 'depth': 5, 'leaves': 32} label time 16 s
+noguard {'n': 19200, 'n_L': 17136, 'n_E': 2064, 'constant': None, 'depth': 5, 'leaves': 25} label time 16 s
+alpha done 214
+profiles done 243
+bg done 255
+guard detail done 302
+network sweeps done 333
+hiding done 349
+ablation done 353
+generalization done 392
+overhead done 397
+ALL DONE 397 s

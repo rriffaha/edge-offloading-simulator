@@ -36,12 +36,13 @@ python tm_figs.py        # figures -> figures_tm/ (PNG and PDF)
 `final_model/README.md` lists every file. Parameters are in `final_model/tm_params.py`. Every random input is
 presampled per (seed, purpose, job), so all methods see identical traffic.
 
-Main findings (aging client GPU, moderate network, background 0.05 jobs/ms, 60 fps): the local-first rule
-misses 14.5% of deadlines, against 41.8% for always-local and 17.4% for always-edge, and uses 45% less edge
-GPU time than always-edge. The decision tree matches the rule but does not beat it, and the reservation guard
-almost never triggers on natural traces (it works in the constructed case in `test_guard.py`).
-The edge GPU speed and workload sizes are assumptions, and the only measured inputs are the two laptops' GPU
-speeds and one home-broadband network path. No real game was tested.
+Main findings (aging client GPU = the measured speed ratio 0.342 of the current GPU, moderate network, background 0.05
+jobs/ms, 60 fps): always-local misses 80.2% of deadlines and always-edge 17.4%. The local-first rule misses 17.2%, which is
+not statistically distinguishable from always-edge, and uses about 10% less edge GPU time (30% less at light load).
+The decision tree matches the rule but does not beat it, and the reservation guard almost never triggers on natural traces
+(it works in the constructed case in `test_guard.py`). The aging GPU speed is measured on our two laptops; the edge GPU speed,
+the good/moderate/poor network profiles and the workload sizes are assumptions taken from the course template. One extra
+scenario uses a measured home-broadband network path. No real game was tested.
 
 ## Quick start
 

@@ -1,26 +1,26 @@
 {
  "full": {
   "n": 19200,
-  "n_L": 18158,
-  "n_E": 1042,
-  "constant": null,
-  "depth": 5,
-  "leaves": 19
- },
- "noeps": {
-  "n": 19200,
-  "n_L": 16988,
-  "n_E": 2212,
+  "n_L": 17190,
+  "n_E": 2010,
   "constant": null,
   "depth": 5,
   "leaves": 25
  },
- "noguard": {
+ "noeps": {
   "n": 19200,
-  "n_L": 18134,
-  "n_E": 1066,
+  "n_L": 15426,
+  "n_E": 3774,
   "constant": null,
   "depth": 5,
-  "leaves": 21
+  "leaves": 32
+ },
+ "noguard": {
+  "n": 19200,
+  "n_L": 17136,
+  "n_E": 2064,
+  "constant": null,
+  "depth": 5,
+  "leaves": 25
  }
 }
