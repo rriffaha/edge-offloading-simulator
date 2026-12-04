@@ -21,7 +21,7 @@ is an assumption, listed below.
 with Poisson background jobs, a limited edge reservation queue, one retry per transfer, random service times,
 an incumbent-reservation guard, five methods (always-local, always-edge, the local-first rule, a
 confidence-screened decision tree and minimum-predicted-time) and ten evaluation seeds (101-110) with
-95% Student-t intervals. The earlier `calibrated_model/` (midterm) is unchanged.
+95% Student-t intervals. The earlier `calibrated_model/` (midterm simulator) is kept for comparison. Its `improved.py`, `run_improvements.py`, `make_final_figures.py` and the `results_final_grid`, `results_hiding`, `results_margin_sweep` and `results_sensitivity` CSVs are an earlier, extended set of experiments on that simulator; the final report uses `final_model/` instead.
 
 ```
 cd final_model
@@ -61,7 +61,11 @@ small demo when run on their own (Eq. 1 and 2 for fixed jobs, the job stream, th
 ## Repository layout
 
 ```
-calibrated_model/              main simulator (measured device speeds + measured network)
+final_model/                   final-report simulator (see final_model/README.md)
+    tm_params.py, tm_sim.py, tm_tree.py, tm_run.py, tm_sens.py, tm_measured.py, tm_figs.py
+    demo.py, test_guard.py     quick demo and guard unit test
+    results_tm/, figures_tm/   result CSVs and figures used in the final report
+calibrated_model/              midterm simulator (measured device speeds + measured network)
     model.py                   Device / Network / Job, Eq. 1 (t_local) and Eq. 2 (t_edge), parameters
     workload.py                one job per frame, lognormal work, presets light / moderate / heavy
     local_sim.py               local GPU queue with a render-ahead limit of 2 frames

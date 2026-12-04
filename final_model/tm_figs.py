@@ -21,6 +21,8 @@ plt.rcParams.update({
 FS = (5.4, 5.4)   # every plot is square
 
 
+BIG={"font.size":17,"axes.labelsize":18,"xtick.labelsize":16,"ytick.labelsize":16,"legend.fontsize":13,"lines.markersize":9,"lines.linewidth":2.2}
+SMALL={"font.size":13,"axes.labelsize":14,"xtick.labelsize":12,"ytick.labelsize":12,"legend.fontsize":11,"lines.markersize":7,"lines.linewidth":1.8}
 def style(ax, minor_x=True, minor_y=True, ygrid_only=False):
     """Square axes, full box, light major grid and dotted minor grid, ticks inside (same look for every figure)."""
     ax.set_box_aspect(1)
@@ -37,8 +39,8 @@ def leg(ax, loc="best", **kw):
     return ax.legend(loc=loc, **kw)
 
 
-def tag(ax, s):   # panel description inside the axes (replaces titles)
-    ax.text(0.03, 0.97, s, transform=ax.transAxes, ha="left", va="top", fontsize=11,
+def tag(ax, s, low=False):   # panel description inside the axes (replaces titles)
+    ax.text(0.03, 0.03 if low else 0.97, s, transform=ax.transAxes, ha="left", va="bottom" if low else "top", fontsize=plt.rcParams["legend.fontsize"],
             bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="#888888", lw=0.6))
 
 
@@ -87,7 +89,7 @@ save(fig, "fig3_outcomes.png")
 
 # Fig 4: background rate, guard on/off (two square plots stacked)
 b = pd.read_csv(f"{R}/bg.csv"); b = b[b.method == "pi1"]
-fig, axs = plt.subplots(2, 1, figsize=(5.4, 10.8))
+fig, axs = (plt.rcParams.update(BIG), plt.subplots(1, 2, figsize=(11.4, 5.7)))[1]
 for ax, ycol, cicol, yl in [(axs[0], "elig_miss", "elig_miss_ci", "Miss rate of edge-admitted jobs (%)"),
                             (axs[1], "ar", "ar_ci", "Client admission rate (%)")]:
     for g, ls, mk in [("guard", "-", "o"), ("noguard", "--", "x")]:
@@ -97,8 +99,8 @@ for ax, ycol, cicol, yl in [(axs[0], "elig_miss", "elig_miss_ci", "Miss rate of 
                     label="Guard on" if g == "guard" else "Guard off", markersize=7 if g == "guard" else 9)
     ax.set_xlabel("Background rate $\\lambda_{bg}$ (jobs/ms)"); ax.set_ylabel(yl); style(ax)
 leg(axs[0], "upper left"); leg(axs[1], "lower left")
-fig.subplots_adjust(hspace=0.32)
-save(fig, "fig4_guard.png")
+fig.subplots_adjust(wspace=0.3)
+save(fig, "fig4_guard.png"); plt.rcParams.update(SMALL)
 
 # Fig 8: latency
 n_ = pd.read_csv(f"{R}/net.csv")
@@ -138,7 +140,7 @@ save(fig, "fig10b_generalization.png")
 
 # Fig 11 overhead (two square plots stacked)
 o = pd.read_csv(f"{R}/overhead.csv")
-fig, axs = plt.subplots(2, 1, figsize=(5.4, 10.8))
+fig, axs = (plt.rcParams.update(BIG), plt.subplots(1, 2, figsize=(11.4, 5.7)))[1]
 for ax, dm, ttl in [(axs[0], 1.0, "Deadline $D=\\Delta$ (16.67 ms)"), (axs[1], 4.0, "Deadline $D=4\\Delta$ (stress)")]:
     for guard, col in [(True, "#0b6e99"), (False, "#c0392b")]:
         s = o[(o.Dmult == dm) & (o.guard == guard)].sort_values("KE")
@@ -148,25 +150,25 @@ for ax, dm, ttl in [(axs[0], 1.0, "Deadline $D=\\Delta$ (16.67 ms)"), (axs[1], 4
                 label=("Guard on" if guard else "Guard off") + " (95th pct.)")
     ax.set_xscale("log", base=2); ax.set_xticks([4, 8, 16, 32, 64]); ax.set_xticklabels([4, 8, 16, 32, 64])
     ax.set_xlabel("Edge reservation limit $K_E$"); ax.set_ylabel("Decision time ($\\mu$s)"); style(ax); ax.xaxis.set_minor_locator(plt.NullLocator())
-    tag(ax, ttl); ax.set_ylim(0, ax.get_ylim()[1] * 1.3)
-leg(axs[0], "lower right", fontsize=10); leg(axs[1], "lower right", fontsize=10)
-fig.subplots_adjust(hspace=0.32)
-save(fig, "fig11_overhead.png")
+    tag(ax, ttl, low=True); ax.set_ylim(0, ax.get_ylim()[1] * 1.95)
+leg(axs[0], "upper right", fontsize=12); leg(axs[1], "upper right", fontsize=12)
+fig.subplots_adjust(wspace=0.3)
+save(fig, "fig11_overhead.png"); plt.rcParams.update(SMALL)
 
 # Extra: latency hiding (two square plots stacked)
 h = pd.read_csv(f"{R}/hiding.csv")
-fig, axs = plt.subplots(2, 1, figsize=(5.4, 10.8))
+fig, axs = (plt.rcParams.update(BIG), plt.subplots(1, 2, figsize=(11.4, 5.7)))[1]
 for ax, net, ttl in [(axs[0], "moderate", "Moderate network ($R=7$ ms)"), (axs[1], "poor", "Poor network ($R=18$ ms)")]:
     lines(ax, h[h.xname == net], "x", "dmr", "dmr_ci"); ax.set_xticks([1, 2, 3, 4]); ax.set_xlim(0.8, 4.2)
     ax.set_xlabel("Deadline as a multiple of the frame time"); ax.set_ylabel("Deadline-miss rate (%)"); style(ax); tag(ax, ttl)
     ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
-leg(axs[0], "upper right", fontsize=10); leg(axs[1], "upper right", fontsize=10)
-fig.subplots_adjust(hspace=0.32)
-save(fig, "figL_latency_hiding.png")
+leg(axs[0], "center right", fontsize=12); leg(axs[1], "center right", fontsize=12)
+fig.subplots_adjust(wspace=0.3)
+save(fig, "figL_latency_hiding.png"); plt.rcParams.update(SMALL)
 
 # Extra: Pareto (miss vs edge GPU), primary and high background (two square plots stacked)
 t = pd.read_csv(f"{R}/tree_sensitivity.csv")
-fig, axs = plt.subplots(2, 1, figsize=(5.4, 10.8))
+fig, axs = (plt.rcParams.update(BIG), plt.subplots(1, 2, figsize=(11.4, 5.7)))[1]
 for ax, lam in [(axs[0], 0.05), (axs[1], 0.25)]:
     ab_ = ab[(ab.x == lam)].set_index("xname")
     tt = t[t.lam == lam]
@@ -182,6 +184,6 @@ for ax, lam in [(axs[0], 0.05), (axs[1], 0.25)]:
                    zorder=3, facecolor="white", linewidth=1.8)
     ax.set_xlabel("Client edge-GPU service (ms/arrival)"); ax.set_ylabel("Deadline-miss rate (%)"); style(ax)
     tag(ax, "$\\lambda_{bg}$ = %.2f" % lam)
-leg(axs[0], "lower right", fontsize=10); leg(axs[1], "lower right", fontsize=10)
-fig.subplots_adjust(hspace=0.32)
-save(fig, "figP_tradeoff.png")
+leg(axs[0], "lower right", fontsize=13); leg(axs[1], "lower right", fontsize=13)
+fig.subplots_adjust(wspace=0.3)
+save(fig, "figP_tradeoff.png"); plt.rcParams.update(SMALL)
